@@ -201,22 +201,70 @@ export default function Dashboard() {
 
       {/* Side Menu Drawer */}
       {showMenu && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 100 }} onClick={() => setShowMenu(false)}>
-          <div style={{ position: 'absolute', top: 0, left: 0, bottom: 0, width: '280px', background: '#0a120a', borderRight: '1px solid #1e3a24', padding: '20px', overflowY: 'auto' }} onClick={(e) => e.stopPropagation()}>
-            <h3 style={{ color: '#00ff88', margin: '0 0 20px' }}>NUCLEAR CONTROL CENTER</h3>
-            <p style={{ color: '#888', fontSize: '11px', textTransform: 'uppercase', marginBottom: '10px' }}>MAIN</p>
-            {['Dashboard', 'Devices', 'Messages', 'Auto Token', 'Settings'].map(item => (
-              <div key={item} onClick={() => { setShowMenu(false); if (item === 'Settings') router.push('/settings'); }} style={{ padding: '10px', color: item === 'Messages' ? '#00ff88' : '#fff', cursor: 'pointer', borderRadius: '8px', marginBottom: '5px' }}>{item}</div>
-            ))}
-            <p style={{ color: '#888', fontSize: '11px', textTransform: 'uppercase', marginBottom: '10px', marginTop: '20px' }}>TOOLS</p>
-            {['Manage Links (1-Day Share)', 'All Sent SMS', 'Bulk SMS', 'Export Data'].map(item => (
-              <div key={item} style={{ padding: '10px', color: '#fff', cursor: 'pointer', borderRadius: '8px', marginBottom: '5px' }}>{item}</div>
-            ))}
-            <p style={{ color: '#888', fontSize: '11px', textTransform: 'uppercase', marginBottom: '10px', marginTop: '20px' }}>ADVANCED</p>
-            {['Magic Clear', 'Magic Scan'].map(item => (
-              <div key={item} style={{ padding: '10px', color: '#fff', cursor: 'pointer', borderRadius: '8px', marginBottom: '5px' }}>{item}</div>
-            ))}
-            <p style={{ color: '#888', fontSize: '10px', marginTop: '30px' }}>v2.5 PRO</p>
+        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.7)', zIndex: 100 }} onClick={() => setShowMenu(false)}>
+          <div style={{ position: 'absolute', top: 0, left: 0, bottom: 0, width: '85%', background: 'linear-gradient(135deg, #0a140a 0%, #0d1a0d 100%)', borderRight: '1px solid #1e3a24', boxShadow: '5px 0 20px rgba(0,0,0,0.5)', display: 'flex', flexDirection: 'column' }} onClick={(e) => e.stopPropagation()}>
+            {/* Header */}
+            <div style={{ padding: '20px', borderBottom: '1px solid #1e3a24', display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div style={{ width: '48px', height: '48px', background: 'rgba(0,255,136,0.1)', border: '1px solid #00ff88', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px' }}>☢️</div>
+              <div>
+                <h2 style={{ margin: 0, fontSize: '22px', fontWeight: 'bold', color: '#fff', textTransform: 'uppercase' }}>Nuclear</h2>
+                <p style={{ margin: '3px 0 0', color: '#00ff88', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '2px' }}>Control Center</p>
+              </div>
+            </div>
+
+            {/* Menu Content */}
+            <div style={{ flex: 1, padding: '20px', overflowY: 'auto' }}>
+              {/* MAIN Section */}
+              <p style={{ color: '#00ff88', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '12px' }}>MAIN</p>
+              {[
+                { icon: '▦', label: 'Dashboard' },
+                { icon: '📱', label: 'Devices' },
+                { icon: '💬', label: 'Messages', active: true },
+                { icon: '📡', label: 'Auto Token' },
+                { icon: '⚙️', label: 'Settings' },
+              ].map(item => (
+                <div key={item.label} onClick={() => { setShowMenu(false); if (item.label === 'Settings') router.push('/settings'); }} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 20px', background: item.active ? 'rgba(0,255,136,0.05)' : 'transparent', border: item.active ? '1px solid #00ff88' : '1px solid transparent', borderRadius: '12px', color: '#fff', cursor: 'pointer', marginBottom: '5px' }}>
+                  <span style={{ fontSize: '18px' }}>{item.icon}</span>
+                  <span style={{ fontSize: '16px' }}>{item.label}</span>
+                </div>
+              ))}
+
+              {/* TOOLS Section */}
+              <p style={{ color: '#00ff88', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', marginTop: '24px', marginBottom: '12px' }}>TOOLS</p>
+              {[
+                { icon: '🔗', label: 'Manage Links', badge: '1-Day Share' },
+                { icon: '📤', label: 'All Sent SMS' },
+                { icon: '✉️', label: 'Bulk SMS' },
+                { icon: '📥', label: 'Export Data' },
+              ].map(item => (
+                <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 20px', borderRadius: '12px', color: '#fff', cursor: 'pointer', marginBottom: '5px', border: '1px solid transparent' }}>
+                  <span style={{ fontSize: '18px' }}>{item.icon}</span>
+                  <span style={{ fontSize: '16px', flex: 1 }}>{item.label}</span>
+                  {item.badge && (
+                    <span style={{ background: '#00ff88', color: '#000', padding: '2px 8px', borderRadius: '10px', fontSize: '10px', fontWeight: 'bold' }}>{item.badge}</span>
+                  )}
+                </div>
+              ))}
+
+              {/* ADVANCED Section */}
+              <p style={{ color: '#00ff88', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', marginTop: '24px', marginBottom: '12px' }}>ADVANCED</p>
+              {[
+                { icon: '✦', label: 'Magic Clear' },
+                { icon: '🔍', label: 'Magic Scan' },
+              ].map(item => (
+                <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 20px', borderRadius: '12px', color: '#fff', cursor: 'pointer', marginBottom: '5px', border: '1px solid transparent' }}>
+                  <span style={{ fontSize: '18px' }}>{item.icon}</span>
+                  <span style={{ fontSize: '16px' }}>{item.label}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Footer */}
+            <div style={{ padding: '15px 20px', borderTop: '1px solid #1e3a24', display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <button style={{ width: '32px', height: '32px', background: 'rgba(0,255,136,0.1)', border: '1px solid #00ff88', borderRadius: '50%', color: '#00ff88', cursor: 'pointer', fontSize: '16px' }}>?</button>
+              <span style={{ background: 'rgba(0,255,136,0.1)', color: '#00ff88', padding: '4px 10px', borderRadius: '12px', fontSize: '11px', fontWeight: 'bold' }}>🛡 v2.5 PRO</span>
+              <button onClick={handleLogout} style={{ marginLeft: 'auto', width: '32px', height: '32px', background: 'rgba(255,68,68,0.1)', border: '1px solid #ff4444', borderRadius: '8px', color: '#ff4444', cursor: 'pointer', fontSize: '16px' }}>🚪</button>
+            </div>
           </div>
         </div>
       )}
