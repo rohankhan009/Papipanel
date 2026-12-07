@@ -1,24 +1,21 @@
-import Head from 'next/head';
+import { useEffect } from 'react';
+import { useRouter } from 'next/router';
 
-export default function Home() {
+export default function Index() {
+  const router = useRouter();
+
+  useEffect(() => {
+    const token = localStorage.getItem('papi_token');
+    if (token) {
+      router.replace('/dashboard');
+    } else {
+      router.replace('/login');
+    }
+  }, [router]);
+
   return (
-    <>
-      <Head>
-        <meta httpEquiv="refresh" content="0;url=/login" />
-        <title>PAPI PANEL - Redirecting</title>
-      </Head>
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="matrix-bg"></div>
-        <div className="text-center relative z-10">
-          <h1 className="text-3xl font-bold text-neon glitch" data-text="PAPI PANEL">
-            PAPI PANEL
-          </h1>
-          <p className="text-muted mt-4">⏳ Redirecting to login...</p>
-          <a href="/login" className="text-neon underline mt-4 inline-block">
-            Click here if not redirected
-          </a>
-        </div>
-      </div>
-    </>
+    <div style={{ minHeight: '100vh', background: '#0A0F0D', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <h1 style={{ color: '#00FF41', fontSize: '24px' }}>PAPI PANEL</h1>
+    </div>
   );
 }
