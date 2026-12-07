@@ -23,8 +23,8 @@ export default function Login() {
       const data = await response.json();
       if (data.success) {
         localStorage.setItem('papi_token', data.token);
-        router.push('/dashboard');
         toast.success('Login successful!');
+        setTimeout(() => router.replace('/dashboard'), 100);
       } else {
         toast.error(data.error || 'Login failed');
       }
