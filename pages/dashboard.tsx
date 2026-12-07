@@ -29,7 +29,14 @@ export default function Dashboard() {
   useEffect(() => {
     const token = localStorage.getItem('papi_token');
     if (!token) {
-      router.replace('/login');
+      setTimeout(() => {
+        const retryToken = localStorage.getItem('papi_token');
+        if (!retryToken) {
+          router.replace('/login');
+          return;
+        }
+        loadDevices();
+      }, 200);
       return;
     }
     loadDevices();
